@@ -69,7 +69,21 @@ class LogInfolist
                     ])
                     ->columns(3)
                     ->collapsible(),
+                Section::make('Payload')
+                    ->description('Extra data attached to this log')
+                    ->icon('heroicon-o-code-bracket')
+                    ->schema([
+                        ViewEntry::make('data')
+                            ->label('Data')
+                            ->view('filament.infolists.json-viewer', ['type' => 'data'])
+                            ->columnSpanFull(),
 
+                        ViewEntry::make('user')
+                            ->label('User Info')
+                            ->view('filament.infolists.json-viewer',['type'=>'user'])
+                            ->columnSpanFull(),
+                    ])
+                    ->collapsible(),
                 Section::make('Message')
                     ->description('The log message content')
                     ->icon('heroicon-o-chat-bubble-left-right')
@@ -109,21 +123,6 @@ class LogInfolist
                     ->columns(3)
                     ->collapsible(),
 
-                Section::make('Payload')
-                    ->description('Extra data attached to this log')
-                    ->icon('heroicon-o-code-bracket')
-                    ->schema([
-                        ViewEntry::make('data')
-                            ->label('Data')
-                            ->view('filament.infolists.json-viewer')
-                            ->columnSpanFull(),
-
-                        ViewEntry::make('user')
-                            ->label('User Info')
-                            ->view('filament.infolists.json-viewer')
-                            ->columnSpanFull(),
-                    ])
-                    ->collapsible(),
 
                 Section::make('Timestamps')
                     ->icon('heroicon-o-calendar')
@@ -140,7 +139,7 @@ class LogInfolist
                             ->icon('heroicon-o-arrow-path')
                             ->color('gray'),
                     ])
-                    ->columns(2)
+                    ->columns()
                     ->collapsible(),
             ]);
     }

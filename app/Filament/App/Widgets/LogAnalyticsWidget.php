@@ -12,7 +12,7 @@ class LogAnalyticsWidget extends StatsOverviewWidget
 {
     protected int|array|null $columns = 4;
 
-    protected static ?int $sort= 2;
+    protected static ?int $sort = 2;
 
     protected function getStats(): array
     {
@@ -35,6 +35,24 @@ class LogAnalyticsWidget extends StatsOverviewWidget
         $last24h = $log->clone()->where('created_at', '>=', now()->subDay())->count();
 
         return [
+            Stat::make('local', $envs['local'] ?? 0)
+                ->label('Total Local Logs')
+                ->description('Logs from local environment')
+                ->icon('heroicon-o-computer-desktop')
+                ->color('gray'),
+
+            Stat::make('local', $envs['staging'] ?? 0)
+                ->label('Total Staging Logs')
+                ->description('Logs from staging environment')
+                ->icon('heroicon-o-computer-desktop')
+                ->color('gray'),
+
+            Stat::make('production', $envs['production'] ?? 0)
+                ->label('Total Production Logs')
+                ->description('Logs from production')
+                ->icon('heroicon-o-server')
+                ->color('danger'),
+
             Stat::make('log', $totalLogs)
                 ->label('Total Logs')
                 ->description('All log entries')
@@ -46,18 +64,6 @@ class LogAnalyticsWidget extends StatsOverviewWidget
                 ->description('Logs in last 24 hours')
                 ->icon('heroicon-o-clock')
                 ->color('success'),
-
-            Stat::make('local', $envs['local'] ?? 0)
-                ->label('Total Local Logs')
-                ->description('Logs from local environment')
-                ->icon('heroicon-o-computer-desktop')
-                ->color('gray'),
-
-            Stat::make('production', $envs['production'] ?? 0)
-                ->label('Total Production Logs')
-                ->description('Logs from production')
-                ->icon('heroicon-o-server')
-                ->color('danger'),
 
             Stat::make('errors', $levels['error'] ?? 0)
                 ->label('Total Errors')
