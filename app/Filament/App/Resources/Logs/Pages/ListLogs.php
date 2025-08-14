@@ -31,7 +31,7 @@ class ListLogs extends ListRecords
                         ->send();
                 })->hidden(function () {
                     $project = Filament::getTenant();
-                    return (!Log::where('project_id', $project->id)->exists()) || hasAccess();
+                    return !(Log::where('project_id', $project->id)->exists() || hasAccess());
                 }),
         ];
     }
