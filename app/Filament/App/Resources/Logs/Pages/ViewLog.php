@@ -3,6 +3,7 @@
 namespace App\Filament\App\Resources\Logs\Pages;
 
 use App\Filament\App\Resources\Logs\LogResource;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
@@ -13,7 +14,7 @@ class ViewLog extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            EditAction::make(),
+            DeleteAction::make()
         ];
     }
 }
