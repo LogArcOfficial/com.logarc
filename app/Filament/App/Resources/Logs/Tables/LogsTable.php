@@ -48,7 +48,7 @@ class LogsTable
                     }),
 
                 TextColumn::make('level')
-                    ->label('Level')
+                    ->label('LevelEnum')
                     ->badge()
                     ->colors([
                         'info' => 'info',
@@ -120,7 +120,7 @@ class LogsTable
                     ->searchable(),
 
                 SelectFilter::make('level')
-                    ->label('Log Level')
+                    ->label('Log LevelEnum')
                     ->options([
                         'info' => 'Info',
                         'warning' => 'Warning',
