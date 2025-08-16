@@ -14,7 +14,7 @@ class LogController extends Controller
      */
     public function store(LogStoreRequest $request): JsonResponse
     {
-        $project = \App\Models\Project::where('uuid', '9de81091-2c49-4bdc-8b0d-0128af30c571')->first();
+        $project = \App\Models\Project::where('uuid', $request->project_key)->first();
         if (!$project) {
             return Response::success(
                 data: [],
