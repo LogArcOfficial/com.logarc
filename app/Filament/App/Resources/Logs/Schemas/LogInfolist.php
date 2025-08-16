@@ -46,7 +46,7 @@ class LogInfolist
                             }),
 
                         TextEntry::make('level')
-                            ->label('Log Level')
+                            ->label('Log LevelEnum')
                             ->badge()
                             ->color(fn (string $state): string => match ($state) {
                                 'info' => 'info',

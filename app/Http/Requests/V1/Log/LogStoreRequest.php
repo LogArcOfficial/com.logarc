@@ -2,8 +2,11 @@
 
 namespace App\Http\Requests\V1\Log;
 
+use App\Enums\Enums\AppEnvEnum;
+use App\Enums\Enums\LevelEnum;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class LogStoreRequest extends FormRequest
 {
@@ -46,15 +49,15 @@ class LogStoreRequest extends FormRequest
              *
              * @example production
              */
-            'app_env' => ['required', 'string', 'in:local,development,staging,production'],
+            'app_env' => ['required', 'string', Rule::enum(AppEnvEnum::class)],
             /**
-             * Log Level
+             * Log LevelEnum
              *
              * @var string $level
              *
              * @example info
              */
-            'level' => ['required', 'string', 'in:emergency,alert,critical,error,warning,notice,info,debug'],
+            'level' => ['required', 'string', Rule::enum(LevelEnum::class)],
             /**
              * Class Name
              *
