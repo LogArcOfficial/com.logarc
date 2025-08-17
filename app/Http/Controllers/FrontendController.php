@@ -15,6 +15,7 @@ class FrontendController extends Controller
     public function index(): View
     {
         $sponsors = Sponsor::all();
+//        dd($sponsors->first()->logo());
         return view('landing', compact('sponsors'));
     }
 
