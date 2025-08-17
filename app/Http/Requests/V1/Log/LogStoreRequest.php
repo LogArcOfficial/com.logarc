@@ -31,7 +31,7 @@ class LogStoreRequest extends FormRequest
              *
              * @var string $project_key
              *
-             * @example 9de81091-2c49-4bdc-8b0d-0128af30c571
+             * @example 9de81091-2c49-4bdc-8b0d-0128af30c570
              */
             'project_key' => ['required', 'string', 'exists:projects,uuid'],
             /**

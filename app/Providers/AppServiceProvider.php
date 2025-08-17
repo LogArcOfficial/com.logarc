@@ -35,7 +35,10 @@ class AppServiceProvider extends ServiceProvider
 
         Scramble::afterOpenApiGenerated(function (OpenApi $openApi) {
             $openApi->setInfo(new InfoObject(config('app.name').' API', "1.0.0"));
+
         });
+
+        Scramble::registerUiRoute('docs');
 
         JsonResource::withoutWrapping();
 
