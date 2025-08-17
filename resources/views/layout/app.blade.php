@@ -8,6 +8,15 @@
           content="LogArc is a powerful centralized logging platform that helps developers monitor, analyze, and debug applications across multiple environments.">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{{--    Favicon--}}
+    <link rel="icon" type="image/x-icon" href="{{asset('favicon.ico')}}">
+    <link rel="manifest" href="{{asset('site.webmanifest')}}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{asset('favicon-16x16.png')}}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{asset('favicon-32x32.png')}}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{asset('apple-touch-icon.png')}}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{asset('android-chrome-192x192.png')}}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{asset('android-chrome-512x512.png')}}">
+
     @turnstileScripts()
 </head>
 <body class="bg-gray-50">
