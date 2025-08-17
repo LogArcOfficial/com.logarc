@@ -28,7 +28,7 @@ class AppPanelProvider extends PanelProvider
     {
         return $panel
             ->id('app')
-            ->path('app')
+            ->path('')
             ->colors([
                 'primary' => Color::Amber,
             ])
