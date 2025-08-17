@@ -35,9 +35,9 @@ class SponsorsTable
                     ->sortable()
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'community' => 'success',
-                        'featured' => 'warning',
-                        'premium' => 'danger',
+                        'premium' => 'success',
+                        'featured' => 'info',
+                        'community' => 'warning',
                         default => 'gray',
                     })
                     ->searchable(),

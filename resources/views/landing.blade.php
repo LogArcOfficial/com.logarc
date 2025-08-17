@@ -118,7 +118,7 @@
         <div class="container mx-auto px-4">
             <div class="text-center mb-16">
                 <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                    Our Premium Sponsors
+                    Our Sponsors
                 </h2>
                 <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
                     LogArc is open source at heart. Our sponsors fund new features, bug fixes, and keep the platform
@@ -136,50 +136,33 @@
             <div class="mb-12">
                 <h3 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8">Premium Partners</h3>
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
-                    <!-- DigitalOcean -->
-                    <a href="https://www.digitalocean.com" target="_blank" rel="noopener noreferrer" class="group">
-                        <div
-                            class="bg-white p-6 rounded-xl shadow-sm border-2 border-blue-200 text-center hover:shadow-lg transition-all duration-200 hover:border-blue-400 hover:scale-105">
+                    @forelse($sponsors->where('tier','premium') as $sponsor)
+                        <x-sponsor.landing.premium :sponsor="$sponsor"/>
+                    @empty
+                        <!-- Empty state for Premium Partners -->
+                        <div class="col-span-full text-center py-8">
+                            <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'premium']) }}" class="block group">
+                                <div class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-purple-200 hover:border-purple-400 hover:shadow-lg transition-all duration-200">
+                                    <div class="w-16 h-16 bg-purple-50 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-100">
+                                        <i class="fas fa-crown text-2xl text-purple-400 group-hover:text-purple-600"></i>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2 group-hover:text-purple-600">No Premium Partners Yet</h4>
+                                    <p class="text-gray-600 text-sm mb-3">Be the first to become a Premium Partner!</p>
+                                </div>
+                            </a>
+                        </div>
+                    @endforelse
+                    
+                    @if($sponsors->where('tier','premium')->count() > 0)
+                        <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'premium']) }}" class="group">
                             <div
-                                class="w-20 h-20 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-4 p-3 group-hover:bg-blue-100 transition-colors">
-                                <img
-                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/DigitalOcean_logo.svg/1200px-DigitalOcean_logo.svg.png"
-                                    alt="DigitalOcean" class="w-full h-full object-contain">
+                                class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-200 p-6 border-2 border-dashed border-blue-200 hover:border-blue-400 text-center">
+                                <div class="w-20 h-20 mx-auto flex items-center justify-center">
+                                    <i class="fas fa-plus text-2xl text-blue-400 group-hover:text-blue-600 transition-colors"></i>
+                                </div>
                             </div>
-                        </div>
-                    </a>
-
-                    <!-- Sponsor Spot #2 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #3 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #4 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #5 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
+                        </a>
+                    @endif
                 </div>
             </div>
 
@@ -187,126 +170,35 @@
             <div class="mb-12">
                 <h3 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8">Featured Sponsors</h3>
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 max-w-7xl mx-auto">
-                    <!-- Sponsor Spot #6 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
+                    @forelse($sponsors->where('tier','featured') as $sponsor)
+                        <x-sponsor.landing.featured :sponsor="$sponsor"/>
+                    @empty
+                        <!-- Empty state for Featured Sponsors -->
+                        <div class="col-span-full text-center py-8">
+                            <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'featured']) }}" class="block group">
+                                <div class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-blue-200 hover:border-blue-400 hover:shadow-lg transition-all duration-200">
+                                    <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-100">
+                                        <i class="fas fa-star text-2xl text-blue-400 group-hover:text-blue-600"></i>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600">No Featured Sponsors Yet</h4>
+                                    <p class="text-gray-600 text-sm mb-3">Be the first to become a Featured Sponsor!</p>
+                                </div>
+                            </a>
                         </div>
-                    </div>
-
-                    <!-- Sponsor Spot #7 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #8 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #9 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #10 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #11 -->
-                    <div
-                        class="bg-white p-6 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-plus text-2xl text-gray-400"></i>
-                        </div>
-                    </div>
+                    @endforelse
+                    
+                    @if($sponsors->where('tier','featured')->count() > 0)
+                        <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'featured']) }}" class="group">
+                            <div
+                                class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-200 p-6 border-2 border-dashed border-blue-200 hover:border-blue-400 text-center">
+                                <div class="w-20 h-20 mx-auto flex items-center justify-center">
+                                    <i class="fas fa-plus text-2xl text-blue-400 group-hover:text-blue-600 transition-colors"></i>
+                                </div>
+                            </div>
+                        </a>
+                    @endif
                 </div>
             </div>
-
-            <!-- Community Supporters Row -->
-            <div class="mb-12">
-                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8">Community Supporters</h3>
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-4 max-w-7xl mx-auto">
-                    <!-- Sponsor Spot #12 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #13 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #14 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #15 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #16 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #17 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #18 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-
-                    <!-- Sponsor Spot #19 -->
-                    <div
-                        class="bg-white p-4 rounded-xl shadow-sm border-2 border-dashed border-gray-300 text-center hover:shadow-lg transition-all duration-200 hover:border-gray-400">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-plus text-xl text-gray-400"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="text-center mt-12">
                 <p class="text-gray-500 text-sm">
                     Want to see your logo here? <a href="/sponsor"

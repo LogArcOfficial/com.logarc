@@ -10,6 +10,7 @@ Route::get('/about',[FrontendController::class,'about'])->name('about');
 
 //Contact
 Route::get('/contact',[FrontendController::class,'contact'])->name('contact');
+Route::post('/contact',[FrontendController::class,'contactStore'])->name('contact.store');
 
 //Sponsor
 Route::get('/sponsor',[FrontendController::class,'sponsor'])->name('sponsor');

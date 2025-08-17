@@ -13,14 +13,11 @@ class SponsorForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(2) // split form into 2 columns
+            ->columns(2)
             ->components([
                 SpatieMediaLibraryFileUpload::make('logo')
                     ->collection('logo')
                     ->label('Company Logo')
-                    ->image()
-                    ->imageEditor() // allows cropping/resizing
-                    ->imageResizeMode('contain')
                     ->maxSize(2048)
                     ->columnSpanFull()
                     ->helperText('Upload a square image (max 2MB) for best results.'),

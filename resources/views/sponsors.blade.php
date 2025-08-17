@@ -38,7 +38,7 @@
                         <i class="fas fa-leaf text-2xl text-white"></i>
                     </div>
                     <h3 class="text-lg font-semibold text-gray-900 mb-2">Community Supporter</h3>
-                    <p class="text-sm text-gray-600">$100/month</p>
+                    <p class="text-sm text-gray-600">$10/month</p>
                 </div>
 
                 <div class="text-center p-6 bg-gray-50 rounded-lg">
@@ -46,7 +46,7 @@
                         <i class="fas fa-star text-2xl text-white"></i>
                     </div>
                     <h3 class="text-lg font-semibold text-gray-900 mb-2">Featured Sponsor</h3>
-                    <p class="text-sm text-gray-600">$500/month</p>
+                    <p class="text-sm text-gray-600">$50/month</p>
                 </div>
 
                 <div class="text-center p-6 bg-gray-50 rounded-lg">
@@ -54,7 +54,7 @@
                         <i class="fas fa-crown text-2xl text-white"></i>
                     </div>
                     <h3 class="text-lg font-semibold text-gray-900 mb-2">Premium Partner</h3>
-                    <p class="text-sm text-gray-600">$1,000/month</p>
+                    <p class="text-sm text-gray-600">$100/month</p>
                 </div>
             </div>
         </div>
@@ -73,80 +73,22 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- DigitalOcean -->
-                <a href="https://www.digitalocean.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-purple-200 text-center hover:shadow-lg transition-shadow hover:border-purple-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Premium Partner
-                            </span>
+                @forelse($sponsors->where('tier', 'premium') as $sponsor)
+                    <x-sponsor.sponsor-card :sponsor="$sponsor"/>
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-dashed border-purple-200">
+                            <div class="w-24 h-24 bg-purple-50 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-crown text-3xl text-purple-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No Premium Partners Yet</h3>
+                            <p class="text-gray-600 mb-4">Be the first to become a Premium Partner!</p>
+                            <a href="{{ route('sponsor') }}" class="inline-block bg-purple-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-600 transition-colors">
+                                Become a Premium Partner
+                            </a>
                         </div>
-
-                        <div class="w-24 h-24 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/DigitalOcean_logo.svg/1200px-DigitalOcean_logo.svg.png"
-                                 alt="DigitalOcean Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">DigitalOcean</h3>
-                        <p class="text-gray-600">
-                            Cloud infrastructure provider helping developers deploy and scale applications
-                        </p>
                     </div>
-                </a>
-
-                <!-- GitHub -->
-                <a href="https://github.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-purple-200 text-center hover:shadow-lg transition-shadow hover:border-purple-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Premium Partner
-                            </span>
-                        </div>
-
-                        <div class="w-24 h-24 bg-gray-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
-                                 alt="GitHub Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">GitHub</h3>
-                        <p class="text-gray-600">
-                            The world's leading software development platform for version control and collaboration
-                        </p>
-                    </div>
-                </a>
-
-                <!-- AWS -->
-                <a href="https://aws.amazon.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-purple-200 text-center hover:shadow-lg transition-shadow hover:border-purple-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Premium Partner
-                            </span>
-                        </div>
-
-                        <div class="w-24 h-24 bg-orange-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
-                                 alt="AWS Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Amazon Web Services</h3>
-                        <p class="text-gray-600">
-                            Comprehensive cloud computing platform with 200+ services for developers
-                        </p>
-                    </div>
-                </a>
+                @endforelse
             </div>
         </div>
     </section>
@@ -164,80 +106,22 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Vercel -->
-                <a href="https://vercel.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-blue-200 text-center hover:shadow-lg transition-shadow hover:border-blue-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Featured Sponsor
-                            </span>
+                @forelse($sponsors->where('tier', 'featured') as $sponsor)
+                    <x-sponsor.sponsor-card :sponsor="$sponsor"/>
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-dashed border-blue-200">
+                            <div class="w-24 h-24 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-star text-3xl text-blue-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No Featured Sponsors Yet</h3>
+                            <p class="text-gray-600 mb-4">Be the first to become a Featured Sponsor!</p>
+                            <a href="{{ route('sponsor') }}" class="inline-block bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors">
+                                Become a Featured Sponsor
+                            </a>
                         </div>
-
-                        <div class="w-24 h-24 bg-black rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://assets.vercel.com/image/upload/q_auto/front/assets/design/vercel-triangle-black.svg"
-                                 alt="Vercel Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Vercel</h3>
-                        <p class="text-gray-600">
-                            Platform for frontend developers to deploy and scale their applications
-                        </p>
                     </div>
-                </a>
-
-                <!-- Netlify -->
-                <a href="https://netlify.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-blue-200 text-center hover:shadow-lg transition-shadow hover:border-blue-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Featured Sponsor
-                            </span>
-                        </div>
-
-                        <div class="w-24 h-24 bg-green-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://www.netlify.com/img/press/logos/netlify-logo.svg"
-                                 alt="Netlify Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Netlify</h3>
-                        <p class="text-gray-600">
-                            All-in-one platform for building, deploying, and managing modern web projects
-                        </p>
-                    </div>
-                </a>
-
-                <!-- MongoDB -->
-                <a href="https://mongodb.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-blue-200 text-center hover:shadow-lg transition-shadow hover:border-blue-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Featured Sponsor
-                            </span>
-                        </div>
-
-                        <div class="w-24 h-24 bg-green-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://webassets.mongodb.com/_com_assets/cms/mongodb_logo1-76twgcu2dm.png"
-                                 alt="MongoDB Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">MongoDB</h3>
-                        <p class="text-gray-600">
-                            Modern, general-purpose database platform designed for the cloud
-                        </p>
-                    </div>
-                </a>
+                @endforelse
             </div>
         </div>
     </section>
@@ -255,80 +139,22 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Tailwind CSS -->
-                <a href="https://tailwindcss.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-green-200 text-center hover:shadow-lg transition-shadow hover:border-green-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Community Supporter
-                            </span>
+                @forelse($sponsors->where('tier', 'community') as $sponsor)
+                    <x-sponsor.sponsor-card :sponsor="$sponsor"/>
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-dashed border-green-200">
+                            <div class="w-24 h-24 bg-green-50 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-leaf text-3xl text-green-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No Community Supporters Yet</h3>
+                            <p class="text-gray-600 mb-4">Be the first to become a Community Supporter!</p>
+                            <a href="{{ route('sponsor') }}" class="inline-block bg-green-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                                Become a Community Supporter
+                            </a>
                         </div>
-
-                        <div class="w-24 h-24 bg-cyan-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://tailwindcss.com/favicon-32x32.png"
-                                 alt="Tailwind CSS Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Tailwind CSS</h3>
-                        <p class="text-gray-600">
-                            Utility-first CSS framework for rapidly building custom user interfaces
-                        </p>
                     </div>
-                </a>
-
-                <!-- Laravel -->
-                <a href="https://laravel.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-green-200 text-center hover:shadow-lg transition-shadow hover:border-green-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Community Supporter
-                            </span>
-                        </div>
-
-                        <div class="w-24 h-24 bg-red-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://laravel.com/img/logomark.min.svg"
-                                 alt="Laravel Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Laravel</h3>
-                        <p class="text-gray-600">
-                            The PHP framework for web artisans with elegant syntax and powerful features
-                        </p>
-                    </div>
-                </a>
-
-                <!-- Filament -->
-                <a href="https://filamentphp.com"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block">
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-green-200 text-center hover:shadow-lg transition-shadow hover:border-green-400 cursor-pointer relative">
-                        <!-- Tier Badge -->
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                                Community Supporter
-                            </span>
-                        </div>
-
-                        <div class="w-24 h-24 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-6 p-4">
-                            <img src="https://filamentphp.com/images/logo.svg"
-                                 alt="Filament Logo"
-                                 class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Filament</h3>
-                        <p class="text-gray-600">
-                            Beautiful admin panel and application framework for Laravel
-                        </p>
-                    </div>
-                </a>
+                @endforelse
             </div>
         </div>
     </section>

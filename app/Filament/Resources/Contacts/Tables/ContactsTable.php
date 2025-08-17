@@ -9,6 +9,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class ContactsTable
@@ -46,6 +47,21 @@ class ContactsTable
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
+                SelectFilter::make('subject')
+                    ->label('Subject')
+                    ->options([
+                        'general' => 'General Inquiry',
+                        'support' => 'Technical Support',
+                        'integration' => 'Integration Help',
+                        'sponsorship' => 'Sponsorship Opportunity',
+                        'partnership' => 'Partnership Inquiry',
+                        'feedback' => 'Feedback & Suggestions',
+                        'other' => 'Other',
+                    ])
+                    ->placeholder('All subjects')
+                    ->multiple()
+                    ->searchable(),
+                    
                 Filter::make('recent')
                     ->label('Received in last 7 days')
                     ->query(fn ($query) => $query->where('created_at', '>=', now()->subDays(7))),

@@ -15,7 +15,7 @@
                        class="bg-white text-blue-600 px-8 py-4 rounded-md text-lg font-semibold hover:bg-gray-100 transition-colors">
                         View Sponsorship Tiers
                     </a>
-                    <a href="/contact"
+                    <a href="{{ route('contact') }}"
                        class="border-2 border-white text-white px-8 py-4 rounded-md text-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
                         Contact Us
                     </a>
@@ -137,15 +137,11 @@
                             <i class="fas fa-check text-green-500 mr-3"></i>
                             <span class="text-gray-700">Social media recognition</span>
                         </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-3"></i>
-                            <span class="text-gray-700">Quarterly newsletter mention</span>
-                        </div>
                     </div>
 
                     <div class="text-center">
-                        <p class="text-2xl font-bold text-gray-900 mb-4">$100/month</p>
-                        <a href="/contact?subject=sponsorship&tier=community"
+                        <p class="text-2xl font-bold text-gray-900 mb-4">$10/month</p>
+                        <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'community']) }}"
                            class="inline-block bg-green-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-600 transition-colors w-full">
                             Become a Community Supporter
                         </a>
@@ -178,21 +174,13 @@
                         </div>
                         <div class="flex items-center">
                             <i class="fas fa-check text-green-500 mr-3"></i>
-                            <span class="text-gray-700">Dedicated sponsor spotlight</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-3"></i>
-                            <span class="text-gray-700">Monthly blog feature</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-3"></i>
-                            <span class="text-gray-700">Priority support access</span>
+                            <span class="text-gray-700">Technical Support</span>
                         </div>
                     </div>
 
                     <div class="text-center">
-                        <p class="text-2xl font-bold text-gray-900 mb-4">$500/month</p>
-                        <a href="/contact?subject=sponsorship&tier=featured"
+                        <p class="text-2xl font-bold text-gray-900 mb-4">$50/month</p>
+                        <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'featured']) }}"
                            class="inline-block bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors w-full">
                             Become a Featured Sponsor
                         </a>
@@ -222,19 +210,11 @@
                             <i class="fas fa-check text-green-500 mr-3"></i>
                             <span class="text-gray-700">Custom integration showcase</span>
                         </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-3"></i>
-                            <span class="text-gray-700">Quarterly strategy calls</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-3"></i>
-                            <span class="text-gray-700">Exclusive event invitations</span>
-                        </div>
                     </div>
 
                     <div class="text-center">
-                        <p class="text-2xl font-bold text-gray-900 mb-4">$1,000/month</p>
-                        <a href="/contact?subject=sponsorship&tier=premium"
+                        <p class="text-2xl font-bold text-gray-900 mb-4">$100/month</p>
+                        <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'premium']) }}"
                            class="inline-block bg-purple-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-600 transition-colors w-full">
                             Become a Premium Partner
                         </a>
