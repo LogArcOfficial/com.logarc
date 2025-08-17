@@ -46,6 +46,9 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Has
 
     public function canAccessPanel(Panel $panel): bool
     {
+        if ($panel->getId() == 'admin') {
+            return $this->email === 'dipeshkhanal79@gmail.com';
+        }
         return true;
     }
 
