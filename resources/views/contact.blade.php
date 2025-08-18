@@ -164,8 +164,8 @@
                     <p class="text-gray-600 mb-4">
                         Send us an email for general inquiries and support.
                     </p>
-                    <a href="mailto:hello@logarc.com" class="text-blue-600 hover:text-blue-800 font-medium">
-                        hello@logarc.com
+                    <a href="mailto:dipeshkhanal79@gmail.com" class="text-blue-600 hover:text-blue-800 font-medium">
+                        dipeshkhanal79[at]gmail[dot]com
                     </a>
                 </div>
 
@@ -177,8 +177,8 @@
                     <p class="text-gray-600 mb-4">
                         Report issues, request features, or contribute to our open-source project.
                     </p>
-                    <a href="https://github.com/logarc" class="text-blue-600 hover:text-blue-800 font-medium">
-                        github.com/logarc
+                    <a href="https://github.com/LogArcOfficial" class="text-blue-600 hover:text-blue-800 font-medium">
+                        github.com/LogArcOfficial
                     </a>
                 </div>
 
@@ -190,7 +190,7 @@
                     <p class="text-gray-600 mb-4">
                         Join our community for real-time discussions and support.
                     </p>
-                    <a href="https://discord.gg/logarc" class="text-blue-600 hover:text-blue-800 font-medium">
+                    <a href="https://discord.gg/juYd4N8p" class="text-blue-600 hover:text-blue-800 font-medium">
                         discord.gg/logarc
                     </a>
                 </div>
