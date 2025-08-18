@@ -203,80 +203,19 @@
         <div class="bg-white rounded-xl p-8 shadow-sm">
             <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Frequently Asked Questions</h3>
             <div class="space-y-4">
-                <!-- FAQ Item 1 -->
-                <div class="border border-gray-200 rounded-lg">
-                    <button
-                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                        onclick="toggleFAQ(1)">
-                        <span class="font-semibold text-gray-900">How do I get started with LogArc?</span>
-                        <i class="fas fa-chevron-down text-gray-500 transition-transform" id="faq-icon-1"></i>
-                    </button>
-                    <div class="px-6 pb-4 hidden" id="faq-content-1">
-                        <p class="text-gray-600">Getting started is easy! Simply register a project, get your API key,
-                            and start sending logs via our REST API. Check out our documentation for detailed
-                            integration guides.</p>
+                @foreach($faqs as $index=>$faq)
+                    <div class="border border-gray-200 rounded-lg">
+                        <button
+                            class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                            onclick="toggleFAQ({{$index}})">
+                            <span class="font-semibold text-gray-900">{{$faq->question}}</span>
+                            <i class="fas fa-chevron-down text-gray-500 transition-transform" id="faq-icon-1"></i>
+                        </button>
+                        <div class="px-6 pb-4 hidden" id="faq-content-{{$index}}">
+                            <p class="text-gray-600">{{$faq->answer}}</p>
+                        </div>
                     </div>
-                </div>
-
-                <!-- FAQ Item 2 -->
-                <div class="border border-gray-200 rounded-lg">
-                    <button
-                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                        onclick="toggleFAQ(2)">
-                        <span class="font-semibold text-gray-900">Is LogArc really free forever?</span>
-                        <i class="fas fa-chevron-down text-gray-500 transition-transform" id="faq-icon-2"></i>
-                    </button>
-                    <div class="px-6 pb-4 hidden" id="faq-content-2">
-                        <p class="text-gray-600">Yes! LogArc is 100% free forever with no hidden costs. We're committed
-                            to keeping powerful logging accessible to all developers through community support and
-                            sponsorships.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 3 -->
-                <div class="border border-gray-200 rounded-lg">
-                    <button
-                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                        onclick="toggleFAQ(3)">
-                        <span class="font-semibold text-gray-900">What frameworks does LogArc support?</span>
-                        <i class="fas fa-chevron-down text-gray-500 transition-transform" id="faq-icon-3"></i>
-                    </button>
-                    <div class="px-6 pb-4 hidden" id="faq-content-3">
-                        <p class="text-gray-600">Currently, LogArc has full native support for Laravel applications.
-                            We're actively working on support for Node.js, Python, and other popular frameworks. Any
-                            application can use our REST API.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 4 -->
-                <div class="border border-gray-200 rounded-lg">
-                    <button
-                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                        onclick="toggleFAQ(4)">
-                        <span class="font-semibold text-gray-900">How can I contribute to LogArc?</span>
-                        <i class="fas fa-chevron-down text-gray-500 transition-transform" id="faq-icon-4"></i>
-                    </button>
-                    <div class="px-6 pb-4 hidden" id="faq-content-4">
-                        <p class="text-gray-600">We welcome contributions! You can contribute code, report bugs, suggest
-                            features, or become a sponsor. Check out our GitHub repository for contribution guidelines
-                            and development setup.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ Item 5 -->
-                <div class="border border-gray-200 rounded-lg">
-                    <button
-                        class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                        onclick="toggleFAQ(5)">
-                        <span class="font-semibold text-gray-900">What's the difference between LogArc and other logging services?</span>
-                        <i class="fas fa-chevron-down text-gray-500 transition-transform" id="faq-icon-5"></i>
-                    </button>
-                    <div class="px-6 pb-4 hidden" id="faq-content-5">
-                        <p class="text-gray-600">LogArc is completely free, open-source, and community-driven. Unlike
-                            paid services, we focus on simplicity, performance, and giving developers full control over
-                            their logging infrastructure.</p>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </div>

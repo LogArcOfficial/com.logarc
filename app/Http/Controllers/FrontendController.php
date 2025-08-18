@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contact;
+use App\Models\Faq;
 use App\Models\Sponsor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,8 +31,9 @@ class FrontendController extends Controller
             'tier' => request('tier'),
             'message' => $this->getPrefillMessage(request('subject'), request('tier'))
         ];
+        $faqs = Faq::all();
 
-        return view('contact', compact('prefill'));
+        return view('contact', compact('prefill','faqs'));
     }
 
     private function getPrefillMessage(?string $subject, ?string $tier): ?string
