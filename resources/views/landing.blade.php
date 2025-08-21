@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="/register"
+                    <a href="/app/register"
                        class="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors">
                         Get Started
                     </a>
@@ -152,7 +152,7 @@
                             </a>
                         </div>
                     @endforelse
-                    
+
                     @if($sponsors->where('tier','premium')->count() > 0)
                         <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'premium']) }}" class="group">
                             <div
@@ -186,7 +186,7 @@
                             </a>
                         </div>
                     @endforelse
-                    
+
                     @if($sponsors->where('tier','featured')->count() > 0)
                         <a href="{{ route('contact', ['subject' => 'sponsorship', 'tier' => 'featured']) }}" class="group">
                             <div

@@ -18,7 +18,7 @@
                     <a href="{{route('about')}}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
                     <a href="{{route('contact')}}"
                        class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
-                    <a href="/login"
+                    <a href="/app"
                        class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
                         @auth
                             <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
@@ -44,7 +44,7 @@
                 <a href="#how-it-works" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-sm font-medium">How It Works</a>
                 <a href="{{route('about')}}" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-sm font-medium">About</a>
                 <a href="{{route('contact')}}" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-sm font-medium">Contact</a>
-                <a href="/login" class="block px-3 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+                <a href="/app" class="block px-3 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
                     @auth
                         <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
                     @else
