@@ -9,7 +9,7 @@
             Help us make application monitoring accessible to developers everywhere.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/register"
+            <a href="app/register"
                class="bg-white text-blue-600 px-8 py-4 rounded-md text-lg font-semibold hover:bg-gray-100 transition-colors">
                 Get Started Free
             </a>
