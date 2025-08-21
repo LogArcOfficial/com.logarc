@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Log extends Model
+{
+
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class, 'project_id');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'data' => 'array',
+            'user' => 'array',
+            'log_timestamp' => 'datetime',
+        ];
+    }
+}
