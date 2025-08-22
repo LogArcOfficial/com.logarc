@@ -14,8 +14,8 @@
             <div>
                 <h4 class="text-lg font-semibold mb-4">Product</h4>
                 <ul class="space-y-2 text-gray-400">
-                    <li><a href="#features" class="hover:text-white">Features</a></li>
-                    <li><a href="#how-it-works" class="hover:text-white">How It Works</a></li>
+                    <li><a href="{{route('landing')}}#features" class="hover:text-white">Features</a></li>
+                    <li><a href="{{route('landing')}}#how-it-works" class="hover:text-white">How It Works</a></li>
                     <li class="flex items-center">
                         <span class="hover:text-white">Desktop App</span>
                         <span class="ml-2 bg-blue-600 text-white text-xs px-2 py-1 rounded-full">Coming Soon</span>
