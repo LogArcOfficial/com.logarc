@@ -46,7 +46,6 @@ class AppPanelProvider extends PanelProvider
 //                AccountWidget::class,
 //                FilamentInfoWidget::class,
             ])
-            ->brandLogo(asset('logarc-transparent.png'))
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
