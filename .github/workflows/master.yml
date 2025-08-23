@@ -35,12 +35,12 @@ jobs:
       - name: Deploy to Master
         uses: appleboy/ssh-action@master
         with:
-          username: ${{ vars.MASTER_SSH_USERNAME }}
-          host: ${{ vars.MASTER_SSH_HOST }}
+          username: ${{ secrets.MASTER_SSH_USERNAME }}
+          host: ${{ secrets.MASTER_SSH_HOST }}
           key: ${{ secrets.MASTER_SSH_KEY }}
-          port: ${{ vars.MASTER_SSH_PORT }}
+          port: ${{ secrets.MASTER_SSH_PORT }}
           script: |
-            cd ${{ vars.MASTER_SSH_PATH }}
+            cd ${{ secrets.MASTER_SSH_PATH }}
             chmod +x ./master-deploy.sh
             ./master-deploy.sh
   delete:
