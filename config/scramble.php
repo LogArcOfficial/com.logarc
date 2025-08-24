@@ -89,7 +89,10 @@ return [
      * ],
      * ```
      */
-    'servers' => null,
+    'servers' => [
+        'Staging'=>'api',
+        'Production'=>'https://logarc.com/api',
+    ],
 
     /**
      * Determines how Scramble stores the descriptions of enum cases.

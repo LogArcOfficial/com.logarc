@@ -27,7 +27,7 @@
                 <h4 class="text-lg font-semibold mb-4">Developers</h4>
                 <ul class="space-y-2 text-gray-400">
                     <li>
-                        <a href="https://logarc.khanaldipesh.com.np/docs" target="_blank" rel="noopener noreferrer"
+                        <a href="{{config('services.docs.url')}}" target="_blank" rel="noopener noreferrer"
                            class="hover:text-white flex items-center gap-2">
                             API Documentation
                             <!-- External link icon -->
