@@ -32,9 +32,9 @@ LogArc is a powerful, centralized logging platform designed to help developers m
 
 ## 🛠️ Technology Stack
 
-- **Backend**: Laravel 11 (PHP 8.2+)
-- **Frontend**: Filament Admin Panel
-- **Database**: MySQL/PostgreSQL with migrations
+- **Backend**: Laravel 12 (PHP 8.2+)
+- **Frontend**: Filament V4 Admin Panel
+- **Database**: MySQL
 - **API**: RESTful API with JSON responses
 - **Styling**: Tailwind CSS
 - **Icons**: Font Awesome
@@ -200,27 +200,13 @@ LogArc is a powerful, centralized logging platform designed to help developers m
 - User action tracking
 - Custom data exploration
 
-## 🔧 Configuration
-
-### Environment Variables
-- Database configuration
-- API rate limiting
-- Log retention policies
-- Notification settings
-
-### Customization
-- Log format customization
-- Dashboard widget configuration
-- User role definitions
-- Project settings
-
 ## 🤝 Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
 4. Add tests if applicable
-5. Submit a pull request
+5. Submit a pull request to master branch
 
 ## 📄 License
 
@@ -228,24 +214,14 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 🆘 Support
 
-- **Documentation**: [Link to docs]
-- **Issues**: [GitHub Issues]
-- **Discussions**: [GitHub Discussions]
-- **Email**: [support@logarc.com]
+- **Documentation**: [Docs](http://staging.logarc.com/docs)
+- **Issues**: [GitHub Issues](https://github.com/LogArcOfficial/com.logarc/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/orgs/LogArcOfficial/discussions)
+- **Email**: [info@logarc.com](mailto:info@lorarc.com)
 
 ## 🗺️ Roadmap
 
-- [ ] Advanced log search and filtering
-- [ ] Log aggregation and alerting
-- [ ] Performance monitoring integration
-- [ ] Mobile application
-- [ ] Advanced analytics and reporting
-- [ ] Third-party integrations
-- [ ] Webhook support
-- [ ] Custom log parsers
-- [ ] Enhanced sponsor features
-- [ ] Community-driven improvements
-
+- [ ] Desktop application
 ---
 
 **LogArc** - Making application monitoring simple, powerful, and accessible.
