@@ -38,5 +38,8 @@ return [
         'key' => env('TURNSTILE_SITE_KEY'),
         'secret' => env('TURNSTILE_SECRET_KEY'),
     ],
+    'docs'=>[
+        'url' => env('DOCS_URL', 'https://staging.logarc.com/docs'),
+    ]
 
 ];
