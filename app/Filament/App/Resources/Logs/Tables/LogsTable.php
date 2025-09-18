@@ -2,6 +2,8 @@
 
 namespace App\Filament\App\Resources\Logs\Tables;
 
+use App\Enums\Enums\AppEnvEnum;
+use App\Enums\Enums\LevelEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -74,28 +76,13 @@ class LogsTable
             ->filters([
                 SelectFilter::make('app_env')
                     ->label('Environment')
-                    ->options([
-                        'production' => 'Production',
-                        'staging' => 'Staging',
-                        'testing' => 'Testing',
-                        'local' => 'Local',
-                        'development' => 'Development',
-                    ])
+                    ->options(AppEnvEnum::class)
                     ->multiple()
                     ->searchable(),
 
                 SelectFilter::make('level')
                     ->label('Log LevelEnum')
-                    ->options([
-                        'info' => 'Info',
-                        'warning' => 'Warning',
-                        'error' => 'Error',
-                        'debug' => 'Debug',
-                        'critical' => 'Critical',
-                        'alert' => 'Alert',
-                        'emergency' => 'Emergency',
-                        'notice' => 'Notice',
-                    ])
+                    ->options(LevelEnum::class)
                     ->multiple()
                     ->searchable(),
 
