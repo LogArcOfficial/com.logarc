@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Enums\AppEnvEnum;
 use App\Enums\Enums\LevelEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,6 +22,7 @@ protected function casts(): array
             'user' => 'array',
             'log_timestamp' => 'datetime',
             'level' => LevelEnum::class,
+            'app_env' => AppEnvEnum::class
         ];
     }
 }

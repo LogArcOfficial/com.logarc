@@ -29,23 +29,8 @@ class LogsTable
                 TextColumn::make('app_env')
                     ->label('Environment')
                     ->badge()
-                    ->colors([
-                        'primary' => 'production',
-                        'warning' => 'staging',
-                        'danger' => 'testing',
-                        'success' => 'local',
-                        'secondary' => 'development',
-                    ])
                     ->sortable()
-                    ->searchable()
-                    ->icon(fn (string $state): string => match ($state) {
-                        'production' => 'heroicon-o-server',
-                        'staging' => 'heroicon-o-beaker',
-                        'testing' => 'heroicon-o-bug-ant',
-                        'local' => 'heroicon-o-computer-desktop',
-                        'development' => 'heroicon-o-code-bracket',
-                        default => 'heroicon-o-question-mark-circle',
-                    }),
+                    ->searchable(),
 
                 TextColumn::make('level')
                     ->label('Level')

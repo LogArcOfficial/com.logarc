@@ -27,23 +27,7 @@ class LogInfolist
 
                         TextEntry::make('app_env')
                             ->label('Environment')
-                            ->badge()
-                            ->color(fn (string $state): string => match ($state) {
-                                'production' => 'danger',
-                                'staging' => 'warning',
-                                'testing' => 'info',
-                                'local' => 'success',
-                                'development' => 'primary',
-                                default => 'gray',
-                            })
-                            ->icon(fn (string $state): string => match ($state) {
-                                'production' => 'heroicon-o-server',
-                                'staging' => 'heroicon-o-beaker',
-                                'testing' => 'heroicon-o-bug-ant',
-                                'local' => 'heroicon-o-computer-desktop',
-                                'development' => 'heroicon-o-code-bracket',
-                                default => 'heroicon-o-question-mark-circle',
-                            }),
+                            ->badge(),
 
                         TextEntry::make('level')
                             ->label('Log Level')
