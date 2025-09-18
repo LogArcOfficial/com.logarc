@@ -46,26 +46,8 @@ class LogInfolist
                             }),
 
                         TextEntry::make('level')
-                            ->label('Log LevelEnum')
-                            ->badge()
-                            ->color(fn (string $state): string => match ($state) {
-                                'info' => 'info',
-                                'warning' => 'warning',
-                                'error', 'critical', 'alert', 'emergency' => 'danger',
-                                'notice' => 'success',
-                                default => 'gray',
-                            })
-                            ->icon(fn (string $state): string => match ($state) {
-                                'info' => 'heroicon-o-information-circle',
-                                'warning' => 'heroicon-o-exclamation-triangle',
-                                'error' => 'heroicon-o-x-circle',
-                                'debug' => 'heroicon-o-code-bracket',
-                                'critical' => 'heroicon-o-bolt',
-                                'alert' => 'heroicon-o-bell-alert',
-                                'emergency' => 'heroicon-o-fire',
-                                'notice' => 'heroicon-o-bell',
-                                default => 'heroicon-o-question-mark-circle',
-                            }),
+                            ->label('Log Level')
+                            ->badge(),
                     ])
                     ->columns(3)
                     ->collapsible(),

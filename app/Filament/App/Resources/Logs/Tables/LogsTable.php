@@ -48,28 +48,8 @@ class LogsTable
                     }),
 
                 TextColumn::make('level')
-                    ->label('LevelEnum')
+                    ->label('Level')
                     ->badge()
-                    ->colors([
-                        'info' => 'info',
-                        'warning' => 'warning',
-                        'error' => 'danger',
-                        'debug' => 'gray',
-                        'critical' => 'danger',
-                        'alert' => 'danger',
-                        'emergency' => 'danger',
-                        'notice' => 'success',
-                    ])
-                    ->icons([
-                        'info' => 'heroicon-o-information-circle',
-                        'warning' => 'heroicon-o-exclamation-triangle',
-                        'error' => 'heroicon-o-x-circle',
-                        'debug' => 'heroicon-o-code-bracket',
-                        'critical' => 'heroicon-o-bolt',
-                        'alert' => 'heroicon-o-bell-alert',
-                        'emergency' => 'heroicon-o-fire',
-                        'notice' => 'heroicon-o-bell',
-                    ])
                     ->sortable()
                     ->searchable(),
 
