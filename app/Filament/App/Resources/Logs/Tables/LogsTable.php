@@ -2,6 +2,8 @@
 
 namespace App\Filament\App\Resources\Logs\Tables;
 
+use App\Enums\Enums\AppEnvEnum;
+use App\Enums\Enums\LevelEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -29,47 +31,12 @@ class LogsTable
                 TextColumn::make('app_env')
                     ->label('Environment')
                     ->badge()
-                    ->colors([
-                        'primary' => 'production',
-                        'warning' => 'staging',
-                        'danger' => 'testing',
-                        'success' => 'local',
-                        'secondary' => 'development',
-                    ])
                     ->sortable()
-                    ->searchable()
-                    ->icon(fn (string $state): string => match ($state) {
-                        'production' => 'heroicon-o-server',
-                        'staging' => 'heroicon-o-beaker',
-                        'testing' => 'heroicon-o-bug-ant',
-                        'local' => 'heroicon-o-computer-desktop',
-                        'development' => 'heroicon-o-code-bracket',
-                        default => 'heroicon-o-question-mark-circle',
-                    }),
+                    ->searchable(),
 
                 TextColumn::make('level')
-                    ->label('LevelEnum')
+                    ->label('Level')
                     ->badge()
-                    ->colors([
-                        'info' => 'info',
-                        'warning' => 'warning',
-                        'error' => 'danger',
-                        'debug' => 'gray',
-                        'critical' => 'danger',
-                        'alert' => 'danger',
-                        'emergency' => 'danger',
-                        'notice' => 'success',
-                    ])
-                    ->icons([
-                        'info' => 'heroicon-o-information-circle',
-                        'warning' => 'heroicon-o-exclamation-triangle',
-                        'error' => 'heroicon-o-x-circle',
-                        'debug' => 'heroicon-o-code-bracket',
-                        'critical' => 'heroicon-o-bolt',
-                        'alert' => 'heroicon-o-bell-alert',
-                        'emergency' => 'heroicon-o-fire',
-                        'notice' => 'heroicon-o-bell',
-                    ])
                     ->sortable()
                     ->searchable(),
 
@@ -109,28 +76,13 @@ class LogsTable
             ->filters([
                 SelectFilter::make('app_env')
                     ->label('Environment')
-                    ->options([
-                        'production' => 'Production',
-                        'staging' => 'Staging',
-                        'testing' => 'Testing',
-                        'local' => 'Local',
-                        'development' => 'Development',
-                    ])
+                    ->options(AppEnvEnum::class)
                     ->multiple()
                     ->searchable(),
 
                 SelectFilter::make('level')
                     ->label('Log LevelEnum')
-                    ->options([
-                        'info' => 'Info',
-                        'warning' => 'Warning',
-                        'error' => 'Error',
-                        'debug' => 'Debug',
-                        'critical' => 'Critical',
-                        'alert' => 'Alert',
-                        'emergency' => 'Emergency',
-                        'notice' => 'Notice',
-                    ])
+                    ->options(LevelEnum::class)
                     ->multiple()
                     ->searchable(),
 
